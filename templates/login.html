@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Starlink Computers</title>
+    <style>
+        body { 
+            background: #fff; 
+            color: #000; 
+            font-family: 'Segoe UI', sans-serif; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            margin: 0; 
+        }
+        .login-card { 
+            width: 350px; 
+            padding: 40px; 
+            border: 2px solid #000; 
+            border-radius: 8px; /* Semi-curved */
+            text-align: center;
+        }
+        h2 { 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            margin-bottom: 30px; 
+            font-weight: 800;
+        }
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            margin-bottom: 20px; 
+            border: 1px solid #000; 
+            border-radius: 6px; 
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        .btn-login { 
+            width: 100%; 
+            padding: 12px; 
+            background: #000; 
+            color: #fff; 
+            border: none; 
+            border-radius: 6px; /* Semi-curved */
+            font-weight: bold; 
+            cursor: pointer; 
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+        .btn-login:hover { 
+            background: #333; 
+        }
+        .footer-brand {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h2>System Login</h2>
+        <form method="POST">
+            <input type="text" name="username" placeholder="Username" required autocomplete="off">
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit" class="btn-login">Access System</button>
+        </form>
+        <div class="footer-brand">Starlink Computers Arua</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+    <h3>Staff Check-In</h3>
+    <form action="/check-in" method="POST">
+        <div class="form-group">
+            <select name="staff_id" required>
+                <option value="" disabled selected>Select Staff Name...</option>
+                {% for s in staff_list %}
+                <option value="{{ s.id }}">{{ s.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn">Confirm Check-In</button>
+    </form>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>S/N</th>
+            <th>Name</th>
+            <th>In</th>
+            <th>Out</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in records %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ r.name }}</td>
+            <td>{{ r.check_in }}</td>
+            <td>{{ r.check_out or '---' }}</td>
+            <td><strong>{{ r.status }}</strong></td>
+            <td>
+                {% if not r.check_out %}
+                <a href="/check-out/{{ r.id }}" class="btn btn-outline">Check Out</a>
+                {% else %}
+                Logged
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

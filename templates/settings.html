@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+    <h3>System Credentials</h3>
+    <form method="POST">
+        <input type="text" name="username" placeholder="New Username" required>
+        <input type="password" name="password" placeholder="New Password" required>
+        <button type="submit" class="btn">Update Admin Login</button>
+    </form>
+</div>
+
+<div class="card" style="border-color: #000; margin-top: 40px; background: #fff;">
+    <h3 style="margin-top: 0;">Database Maintenance</h3>
+    <p style="font-size: 14px; color: #666;">This action will permanently delete all attendance logs. Staff names will be preserved.</p>
+    <form action="/clear-attendance" method="POST" onsubmit="return confirm('Are you sure you want to wipe all attendance records? This cannot be undone.');">
+        <button type="submit" class="btn btn-outline" style="color: #000; border-width: 2px;">Clear All Attendance Records</button>
+    </form>
+</div>
+{% endblock %}

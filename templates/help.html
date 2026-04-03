@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+    <h2 style="border-bottom: 2px solid #000; padding-bottom: 10px;">User Manual & System Logic</h2>
+    
+    <section style="margin-top: 20px;">
+        <h3 style="text-transform: uppercase; font-size: 16px;">1. Getting Started</h3>
+        <p>Before tracking attendance, you must register your team. Navigate to <strong>Staff Management</strong> from the menu to add names. Once a name is added, it will appear in the dropdown menu on the home dashboard.</p>
+    </section>
+
+    <section style="margin-top: 20px;">
+        <h3 style="text-transform: uppercase; font-size: 16px;">2. The Daily Attendance Process</h3>
+        <ul>
+            <li><strong>Check-In:</strong> Select a staff name and click "Confirm Check-In". 
+                <br><em>System Logic:</em> A staff member can only check in <strong>once per day</strong>. If they attempt to check in again, the system will ignore the request to prevent duplicate logs.</li>
+            <li style="margin-top: 10px;"><strong>Check-Out:</strong> When the workday is finished, click the "Check Out" button next to the staff member's name in the table. 
+                <br><em>System Logic:</em> The dashboard only shows records for the <strong>current day</strong>. Yesterday's logs are automatically moved to the history (Statistics) at midnight.</li>
+        </ul>
+    </section>
+
+    <section style="margin-top: 20px;">
+        <h3 style="text-transform: uppercase; font-size: 16px;">3. Understanding Attendance Status (1 vs 0)</h3>
+        <p>The system automatically evaluates if a staff member was truly "Present" based on the following rule:</p>
+        <div style="background: #f9f9f9; padding: 15px; border-left: 4px solid #000; margin: 10px 0;">
+            <strong>The 2-Hour Rule:</strong> 
+            <p style="margin: 5px 0 0 0;">
+                * If (Check-Out Time) minus (Check-In Time) is <strong>2 hours or more</strong>, the status is marked <strong>1 (Present)</strong>. <br>
+                * If the duration is less than 2 hours, or if the staff member forgets to check out, the status remains <strong>0 (Absent/Incomplete)</strong>.
+            </p>
+        </div>
+    </section>
+
+    <section style="margin-top: 20px;">
+        <h3 style="text-transform: uppercase; font-size: 16px;">4. Reports & Exports</h3>
+        <p>Go to <strong>Summary Reports</strong> to view weekly (7 days) and monthly (30 days) performance. You can export these as Excel spreadsheets. The exported files are simplified to show only the Staff Name and the total count of their "Present" and "Absent" days.</p>
+    </section>
+
+    <section style="margin-top: 20px;">
+        <h3 style="text-transform: uppercase; font-size: 16px;">5. System Security</h3>
+        <p>Always update your default credentials in <strong>System Settings</strong>. You can also use the "Clear All Records" button to wipe the attendance history (e.g., at the start of a new year). <strong>Warning:</strong> Clearing records is permanent and cannot be undone.</p>
+    </section>
+
+    <div style="margin-top: 40px; text-align: center; font-size: 13px; color: #666;">
+        For further technical support, contact <strong>Mbale Prince</strong> at Starlink Computers Arua.
+    </div>
+</div>
+{% endblock %}

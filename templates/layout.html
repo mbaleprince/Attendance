@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance System | Starlink</title>
+    <style>
+        body { background: #fff; color: #000; font-family: 'Segoe UI', Arial, sans-serif; margin: 0; }
+        
+        /* Sidebar - No vertical line on icon */
+        .sidebar { height: 100%; width: 0; position: fixed; z-index: 10; top: 0; left: 0; background-color: #f8f8f8; overflow-x: hidden; transition: 0.3s; border-right: 1px solid #000; }
+        .sidebar a { padding: 15px 25px; text-decoration: none; font-size: 17px; color: #000; display: block; border-bottom: 1px solid #eee; }
+        .sidebar a:hover { background: #000; color: #fff; }
+        
+        /* Navbar */
+        .navbar { background: #fff; border-bottom: 2px solid #000; padding: 10px 20px; display: flex; align-items: center; }
+        .menu-btn { font-size: 28px; cursor: pointer; color: #000; user-select: none; }
+        
+        .container { padding: 25px; max-width: 1000px; margin: auto; }
+        
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #000; padding: 12px; text-align: left; }
+        th { background: #000; color: #fff; text-transform: uppercase; font-size: 13px; }
+        
+        /* Semi-Curved Rectangular Buttons */
+        .btn { 
+            padding: 10px 22px; 
+            border: 2px solid #000; 
+            background: #000; 
+            color: #fff; 
+            cursor: pointer; 
+            font-weight: 600; 
+            text-decoration: none; 
+            display: inline-block;
+            border-radius: 6px; 
+            transition: 0.2s;
+        }
+        .btn-outline { background: #fff; color: #000; }
+        .btn:hover { background: #333; color: #fff; }
+        
+        .card { border: 1px solid #000; padding: 25px; background: #fff; border-radius: 6px; margin-bottom: 20px; }
+        input, select { background: #fff; border: 1px solid #000; color: #000; padding: 12px; width: 100%; border-radius: 6px; box-sizing: border-box; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+<div id="mySidebar" class="sidebar">
+    <a href="javascript:void(0)" onclick="closeNav()" style="font-size: 30px; text-align:right; border:none;">&times;</a>
+    <a href="/">Attendance Dashboard</a>
+    <a href="/staff">Staff Management</a>
+    <a href="/stats">Summary Reports</a>
+    <a href="/settings">System Settings</a>
+    <a href="/help">User Guide</a>
+    <a href="/about">About Developer</a>
+    <a href="/logout" style="background: #000; color: #fff; margin-top: 40px;">Logout</a>
+</div>
+
+<div class="navbar">
+    <span class="menu-btn" onclick="openNav()">&#9776;</span>
+    <h2 style="flex-grow: 1; text-align: center; margin: 0; font-weight: 800; letter-spacing: 1px;">ATTENDANCE</h2>
+</div>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+<script>
+    function openNav() { document.getElementById("mySidebar").style.width = "260px"; }
+    function closeNav() { document.getElementById("mySidebar").style.width = "0"; }
+</script>
+</body>
+</html>

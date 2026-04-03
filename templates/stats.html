@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+{% block content %}
+<div style="margin-bottom: 30px;">
+    <h3 style="border-left: 5px solid #000; padding-left: 10px;">Reports Selection</h3>
+    <a href="/export/weekly" class="btn">Download Weekly Excel</a>
+    <a href="/export/monthly" class="btn btn-outline" style="margin-left: 10px;">Download Monthly Excel</a>
+</div>
+
+<div class="card">
+    <h3>Weekly Summary (Last 7 Days)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Staff Name</th>
+                <th style="text-align: center;">Present (1)</th>
+                <th style="text-align: center;">Absent (0)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in weekly %}
+            <tr>
+                <td>{{ row.name }}</td>
+                <td style="text-align: center; font-weight: bold;">{{ row.present }}</td>
+                <td style="text-align: center; color: #666;">{{ row.absent }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card" style="margin-top: 40px;">
+    <h3>Monthly Summary (Last 30 Days)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Staff Name</th>
+                <th style="text-align: center;">Present (1)</th>
+                <th style="text-align: center;">Absent (0)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in monthly %}
+            <tr>
+                <td>{{ row.name }}</td>
+                <td style="text-align: center; font-weight: bold;">{{ row.present }}</td>
+                <td style="text-align: center; color: #666;">{{ row.absent }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

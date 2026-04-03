@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+    <h3>Register New Staff</h3>
+    <form method="POST">
+        <input type="text" name="name" placeholder="Enter Full Name" required>
+        <button type="submit" class="btn">Add Staff Member</button>
+    </form>
+</div>
+
+<h3 style="margin-top: 30px;">Active Staff Directory</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th style="width: 150px;">Management</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in staff %}
+        <tr>
+            <td>{{ s.name }}</td>
+            <td>
+                <form action="/delete-staff/{{ s.id }}" method="POST" onsubmit="return confirm('Delete this staff member and all their records?');">
+                    <button type="submit" class="btn btn-outline" style="padding: 5px 10px; font-size: 12px; border-color: #000;">Remove</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
